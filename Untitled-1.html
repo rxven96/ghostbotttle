@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOSTBOTTLE — обувь</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f0c;--panel:#151913;--line:#2a3526;--accent:#a3c14a;--muted:#a9b3a4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f3f6f3;font:16px/1.5 Arial,sans-serif}
+button,a{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:#0d0f0cee;border-bottom:1px solid var(--line);padding:14px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{border:0;background:none;color:var(--accent);font-weight:900;font-size:24px;letter-spacing:2px;cursor:pointer}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button,.back,.secondary{background:transparent;color:#f3f6f3;border:1px solid var(--line);border-radius:10px;padding:9px 14px;transition:.2s}
+.nav button:hover,.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.count{color:var(--accent)}
+main{max-width:1200px;margin:auto;padding:28px 18px 60px}
+.hero{padding:34px 0 22px}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:0 0 10px}
+.hero h1 span{color:var(--accent)}
+.hero p,.muted{color:var(--muted)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:9px;color:#fff;padding:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.card{cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.photo{height:220px;background:#1a211c;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .placeholder{height:100%;display:grid;place-items:center;color:#91a093;background:linear-gradient(135deg,#1a221b,#0e130f);text-align:center;padding:20px}
+.cardbody{padding:14px}
+.brandtag{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.card h3{margin:5px 0}
+.vartag{font-size:12px;color:var(--muted)}
+.price{font-weight:700;font-size:19px}
+.morebtn{display:block;margin:22px auto 0;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:11px 26px;font-weight:700}
+.morebtn:hover{background:var(--accent);color:#0d0f0c}
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:25px;align-items:start}
+.gallery{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.mainpic{height:min(58vw,510px);min-height:300px;position:relative;background:#171d18;display:grid;place-items:center}
+.mainpic img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.mainpic .placeholder{color:var(--muted);padding:30px;text-align:center}
+.arrows{position:absolute;inset:50% 10px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.arrows button{pointer-events:auto;border:0;border-radius:50%;width:42px;height:42px;background:#0d0f0ccc;color:#fff;font-size:22px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow:auto}
+.thumbs img{width:75px;height:65px;object-fit:cover;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.thumbs img.active{border:2px solid var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{background:transparent;color:#f3f6f3;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13px;transition:.2s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.info h2{font-size:32px;line-height:1.1}
+.info .price{font-size:25px;color:var(--accent)}
+.info ul{padding-left:20px}
+.info li{margin:8px 0}
+label.size{display:block;margin:14px 0}
+label.size select{background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:9px;padding:10px;margin-left:8px}
+.greenbtn{background:var(--accent);color:#10150a;border:0;border-radius:10px;padding:12px 17px;font-weight:800}
+.greenbtn:hover{filter:brightness(1.1)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cartitem{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+.cartitem img{width:90px;height:75px;object-fit:cover;border-radius:8px}
+.cartitem button{border:1px solid #5c3a34;background:transparent;color:#f0a89c;border-radius:8px;padding:7px 10px}
+.total{padding:18px;text-align:right;font-size:20px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.orderform{padding:20px;display:grid;gap:10px}
+.orderform input{background:#0d0f0c;border:1px solid var(--line);border-radius:9px;color:#fff;padding:11px}
+.tglink{display:block;text-align:center;text-decoration:none}
+.contact{font-size:22px;color:var(--accent)}
+.warnmsg{padding:12px;border:1px solid #b3564a;border-radius:10px;color:#f0a89c}
+.lightbox{position:fixed;inset:0;background:#000e;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:90vh;object-fit:contain}
+.close{position:absolute;right:20px;top:15px;color:#fff;background:#222;border:1px solid #555;border-radius:50%;width:42px;height:42px;font-size:24px}
+.hidden{display:none}
+@media(max-width:700px){.detail{grid-template-columns:1fr}.mainpic{min-height:260px}.cartitem{grid-template-columns:65px 1fr auto}.cartitem img{width:65px;height:65px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" onclick="showPage('catalog')">GHOSTBOTTLE</button>
+  <nav class="nav">
+    <button onclick="showPage('catalog')">Магазин</button>
+    <button onclick="showPage('cart')">Корзина <span class="count" id="cartCount">0</span></button>
+    <button onclick="showPage('contacts')">Контакты</button>
+  </nav>
+</header>
+<main>
+  <section id="catalogPage">
+    <div class="hero"><h1>Обувь для <span>своего</span> темпа</h1><p>Подборка моделей Adidas и Nike в GHOSTBOTTLE.</p></div>
+    <div class="tools">
+      <input id="search" placeholder="Поиск модели…" oninput="resetVisible()">
+      <select id="brandFilter" onchange="resetVisible()"><option value="Все">Все бренды</option><option>Nike</option><option>Adidas</option></select>
+      <select id="sort" onchange="resetVisible()"><option value="pop">Сначала популярные</option><option value="asc">Сначала дешёвые</option><option value="desc">Сначала дорогие</option></select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+    <button class="morebtn hidden" id="moreBtn" onclick="visible+=9;renderCatalog()">Показать ещё</button>
+  </section>
+  <section id="detailPage" class="hidden"></section>
+  <section id="cartPage" class="hidden"></section>
+  <section id="contactsPage" class="hidden">
+    <div class="box" style="padding:24px">
+      <h2>Контакты</h2>
+      <p>Свяжитесь с нами по телефону:</p>
+      <a class="contact" href="tel:89931030382">8 993 103-03-82</a>
+      <p class="muted">Ежедневно с 10:00 до 20:00. Доставка по России.</p>
+    </div>
+  </section>
+</main>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="close" aria-label="Закрыть">×</button><img id="lightboxImg" alt="Фото обуви"></div>
+<script>
+// ============================================================
+// ТОВАРЫ С РАСЦВЕТКАМИ
+// У каждой модели массив variants: имя расцветки + фото.
+// Расцветка без фото покажет заглушку — заполнишь по мере сил.
+// ============================================================
+const W='https://commons.wikimedia.org/wiki/Special:FilePath/';
+const img=f=>W+f+'?width=1000';
+const products=[
+{brand:'Nike',name:'Air Force 1 ’07',price:11990,desc:'Классический силуэт, мягкая амортизация и прочная резиновая подошва.',
+ variants:[{name:'Orange/White/Brown',photos:[img('Nike_Air_Force_1_Browns.jpg')]}]},
+{brand:'Nike',name:'Air Max 90',price:14990,desc:'Амортизация Air, выразительный дизайн и комфорт на каждый день.',
+ variants:[
+  {name:'Infrared',photos:[img('Nike_Air_Max_90_Infrared_%284805905007%29.jpg')]},
+  {name:'White',photos:[img('Nike_Air_Max_90_women_-_white.jpg')]}]},
+{brand:'Nike',name:'Air Max 95',price:16990,desc:'Многослойный верх, видимая амортизация и надёжное сцепление.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Air Max 97',price:17990,desc:'Обтекаемый силуэт, удобная посадка и амортизация по всей длине.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Dunk Low',price:12990,desc:'Легендарный баскетбольный силуэт и универсальный низкий профиль.',
+ variants:[
+  {name:'Sail',photos:[img('Nike_Dunk_Low.jpg')]},
+  {name:'Panda',photos:[img('Panda_Nike_Dunk.jpg')]}]},
+{brand:'Nike',name:'Dunk High',price:13990,desc:'Высокая посадка, поддержка голеностопа и узнаваемый стиль.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Blazer Mid ’77',price:11990,desc:'Ретро-дизайн, прочный верх и удобная фиксация.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Cortez',price:9990,desc:'Лёгкая классическая модель с мягкой промежуточной подошвой.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Pegasus 41',price:15990,desc:'Беговая амортизация и поддержка для ежедневных тренировок.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'Vomero 5',price:16990,desc:'Комфортная многослойная конструкция и мягкая амортизация.',
+ variants:[{name:'Базовая',photos:[img('Vomero_5.jpg')]}]},
+{brand:'Nike',name:'P-6000',price:12990,desc:'Лёгкая сетка, ретро-эстетика и удобная повседневная посадка.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Nike',name:'V2K Run',price:13990,desc:'Объёмный ретро-силуэт и мягкий комфорт на весь день.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Adidas',name:'Samba OG',price:11990,desc:'Низкий профиль, замшевые детали и прочная резиновая подошва.',
+ variants:[
+  {name:'Black Gum',photos:[img('Adidas_samba_black.jpg')]},
+  {name:'White',photos:[img('Adidas_Samba_In_White_March_2024.jpg')]},
+  {name:'Blue Suede',photos:[img('Blue_suede_samba.JPG')]}]},
+{brand:'Adidas',name:'Gazelle',price:10990,desc:'Лёгкая замшевая классика с удобной посадкой.',
+ variants:[{name:'Indoor',photos:[img('Adidas_Gazelle_Indoor.jpg')]}]},
+{brand:'Adidas',name:'Campus 00s',price:12990,desc:'Объёмный скейт-силуэт, мягкий воротник и цепкая подошва.',
+ variants:[{name:'Базовая',photos:[img('Adidas_Campus_00s.jpg')]}]},
+{brand:'Adidas',name:'Forum Low',price:12990,desc:'Баскетбольное наследие, ремешок и надёжная фиксация стопы.',
+ variants:[{name:'Базовая',photos:[img('Adidas_Forum_High_%26_Low.jpg')]}]},
+{brand:'Adidas',name:'Superstar',price:10990,desc:'Знаковый носок-ракушка и прочная конструкция для повседневной носки.',
+ variants:[
+  {name:'White/Black',photos:[img('Adidas_Superstar_shoes_pair.jpg')]},
+  {name:'Black II',photos:[img('AdidasSuperstarII.jpg')]}]},
+{brand:'Adidas',name:'Stan Smith',price:9990,desc:'Минималистичный дизайн и универсальный силуэт.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Adidas',name:'Ultraboost 5',price:17990,desc:'Мягкая амортизация и комфортная посадка для бега и прогулок.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Adidas',name:'NMD_R1',price:14990,desc:'Лёгкая конструкция, удобная амортизация и городской стиль.',
+ variants:[{name:'Базовая',photos:[img('Adidas_NMD_R1.jpg')]}]},
+{brand:'Adidas',name:'Response CL',price:13990,desc:'Ретро-беговой дизайн и комфортная амортизация.',
+ variants:[{name:'Базовая',photos:[]}]},
+{brand:'Adidas',name:'Ozweego',price:13990,desc:'Выразительный дизайн и мягкая поддержка в течение дня.',
+ variants:[{name:'Базовая',photos:[]}]}
+].map((x,i)=>({id:i,...x}));
+
+// ============================================================
+// НАСТРОЙКА ЗАКАЗОВ В TELEGRAM
+// <<< const MANAGER_USERNAME='rxvwen';>>>
+// Например: const MANAGER_USERNAME='alexey_shop';
+// Если у твоего аккаунта нет юзернейма — задай его в
+// Telegram: Настройки → Изменить профиль → Имя пользователя.
+// ============================================================
+const MANAGER_USERNAME='rxvwen';
+
+let cart=JSON.parse(localStorage.getItem('gb-cart3')||'[]');
+let active=null,activeVariant=0,photoIndex=0,visible=9;
+const SIZES=[36,37,38,39,40,41,42,43,44,45,46];
+
+function save(){localStorage.setItem('gb-cart3',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+
+function photoMarkup(p,vi=0,cls=''){
+  const v=p.variants[vi]||p.variants[0];
+  return v.photos.length
+    ?`<img class="${cls}" src="${v.photos[0]}" alt="${p.brand} ${p.name} — ${v.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Фотографий пока нет</div>'">`
+    :`<div class="placeholder">Фотографий пока нет<br><small>${v.name}</small></div>`;
+}
+function vartag(p){const n=p.variants.length;return n>1?`${n} ${n<5?'расцветки':'расцветок'}`:p.variants[0].name}
+
+/* ===== КАТАЛОГ ===== */
+function resetVisible(){visible=9;renderCatalog()}
+function renderCatalog(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const b=document.getElementById('brandFilter').value;
+  const s=document.getElementById('sort').value;
+  let list=products.filter(p=>(b==='Все'||p.brand===b)&&(p.name+' '+p.brand).toLowerCase().includes(q));
+  if(s==='asc')list=[...list].sort((a,z)=>a.price-z.price);
+  if(s==='desc')list=[...list].sort((a,z)=>z.price-a.price);
+  document.getElementById('productGrid').innerHTML=list.slice(0,visible).map(p=>
+    `<article class="card" onclick="openProduct(${p.id})">
+      <div class="photo">${photoMarkup(p,0)}</div>
+      <div class="cardbody"><div class="brandtag">${p.brand}</div><h3>${p.name}</h3>
+      <div class="vartag">${vartag(p)}</div>
+      <div class="price">${p.price.toLocaleString('ru-RU')} ₽</div></div></article>`).join('')
+    ||'<p>Ничего не найдено.</p>';
+  document.getElementById('moreBtn').classList.toggle('hidden',list.length<=visible);
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+const pages={catalog:'catalogPage',detail:'detailPage',cart:'cartPage',contacts:'contactsPage'};
+function showPage(page){
+  Object.values(pages).forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(pages[page]).classList.remove('hidden');
+  window.scrollTo(0,0);
+  if(page==='cart')renderCart();
+}
+
+/* ===== КАРТОЧКА ТОВАРА ===== */
+function openProduct(id){active=products[id];activeVariant=0;photoIndex=0;showPage('detail');renderDetail()}
+function renderDetail(){
+  const p=active,v=p.variants[activeVariant];
+  document.getElementById('detailPage').innerHTML=`
+  <button class="back" onclick="showPage('catalog')">← Назад в магазин</button>
+  <div class="detail" style="margin-top:16px">
+    <div class="gallery">
+      <div class="mainpic">${
+        v.photos.length?`<img src="${v.photos[photoIndex]}" alt="${p.brand} ${p.name} — ${v.name}" onclick="openLightbox()">`
+        :`<div class="placeholder">Фотографий пока нет<br><small>${v.name}</small></div>`
+      }${v.photos.length>1?'<div class="arrows"><button onclick="stepPhoto(-1)">‹</button><button onclick="stepPhoto(1)">›</button></div>':''}</div>
+      ${v.photos.length>1?`<div class="thumbs">${v.photos.map((url,i)=>`<img class="${i===photoIndex?'active':''}" src="${url}" onclick="selectPhoto(${i})" alt="Фото ${i+1}">`).join('')}</div>`:''}
+    </div>
+    <div class="info">
+      <div class="brandtag">${p.brand}</div><h2>${p.name}</h2>
+      ${p.variants.length>1?'<h3>Расцветка</h3><div class="chips">'+p.variants.map((vv,i)=>`<button class="chip ${i===activeVariant?'active':''}" onclick="selectVariant(${i})">${vv.name}</button>`).join('')+'</div>':''}
+      <div class="price">${p.price.toLocaleString('ru-RU')} ₽</div>
+      <p>${p.desc}</p>
+      <h3>Преимущества</h3><ul><li>Комфортная посадка для повседневной носки</li><li>Практичные материалы и надёжная подошва</li><li>Узнаваемый дизайн бренда</li></ul>
+      <label class="size">Размер:<select id="sizeSel">${SIZES.map(sz=>`<option>${sz}</option>`).join('')}</select></label>
+      <button class="greenbtn" onclick="addToCart(${p.id},+document.getElementById('sizeSel').value,${activeVariant})">Добавить в корзину</button>
+    </div>
+  </div>`;
+}
+function selectVariant(i){activeVariant=i;photoIndex=0;renderDetail()}
+function selectPhoto(i){photoIndex=i;renderDetail()}
+function stepPhoto(d){const n=active.variants[activeVariant].photos.length;photoIndex=(photoIndex+d+n)%n;renderDetail()}
+function openLightbox(){const v=active.variants[activeVariant];if(!v.photos.length)return;document.getElementById('lightboxImg').src=v.photos[photoIndex];document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+
+/* ===== КОРЗИНА ===== */
+function addToCart(id,size,vi){
+  const it=cart.find(x=>x.id===id&&x.size===size&&x.vi===vi);
+  if(it)it.qty++;else cart.push({id,size,vi,qty:1});
+  save();showPage('cart');
+}
+function removeFromCart(key){cart=cart.filter(x=>!key(x));save();renderCart()}
+function changeQty(key,d){
+  const x=cart.find(x=>key(x));
+  if(x){x.qty+=d;if(x.qty<1)removeFromCart(key);else{save();renderCart()}}
+}
+const byId=(id,size,vi)=>x=>x.id===id&&x.size===size&&x.vi===vi;
+
+function cartTotal(){return cart.reduce((s,it)=>s+products[it.id].price*it.qty,0)}
+function cartItemsText(){
+  return cart.map(it=>{
+    const p=products[it.id];
+    return `— ${p.brand} ${p.name} (${p.variants[it.vi].name}), р. ${it.size} — ${p.price.toLocaleString('ru-RU')} ₽ × ${it.qty}`;
+  }).join('\n');
+}
+
+function renderCart(){
+  const el=document.getElementById('cartPage');
+  if(!cart.length){
+    el.innerHTML='<div class="box empty"><h2>Корзина</h2><p>Пока здесь пусто.</p><button class="greenbtn" onclick="showPage(\'catalog\')">Перейти в магазин</button></div>';return;
+  }
+  el.innerHTML='<h2>Корзина</h2><div class="box">'+cart.map(it=>{
+    const p=products[it.id];
+    return `<div class="cartitem">
+      <div class="photo" style="height:75px;border-radius:8px">${photoMarkup(p,it.vi)}</div>
+      <div><b>${p.brand} ${p.name}</b><div>${p.variants[it.vi].name} · р. ${it.size} · ${p.price.toLocaleString('ru-RU')} ₽ × ${it.qty}</div>
+      <div class="row"><button class="secondary" onclick="changeQty(byId(${p.id},${it.size},${it.vi}),-1)">−</button><button class="secondary" onclick="changeQty(byId(${p.id},${it.size},${it.vi}),1)">+</button></div></div>
+      <button onclick="removeFromCart(byId(${p.id},${it.size},${it.vi}))">Удалить</button></div>`;
+  }).join('')+
+  `<div class="total">Итого: <b>${cartTotal().toLocaleString('ru-RU')} ₽</b></div></div>
+  <div class="box orderform" style="margin-top:16px">
+    <h3 style="margin:0">Оформить заказ</h3>
+    <p class="muted" style="margin:0">Заполните имя и телефон — они подставятся в сообщение менеджеру.</p>
+    <input id="custName" placeholder="Ваше имя" oninput="updateTgLink()">
+    <input id="custPhone" placeholder="Телефон, например +7 999 123-45-67" oninput="updateTgLink()">
+    <a id="tgOrderBtn" class="greenbtn tglink" href="#" onclick="return tgGuard()">Написать менеджеру в Telegram</a>
+    <p class="muted" id="tgHint" style="margin:0">Кнопка откроет Telegram с готовым текстом заказа — вам останется нажать «Отправить».</p>
+  </div>`;
+  updateTgLink();
+}
+
+/* ===== ЗАКАЗ ЧЕРЕЗ TELEGRAM (вариант 2) ===== */
+function orderText(){
+  const name=document.getElementById('custName').value.trim()||'не указано';
+  const phone=document.getElementById('custPhone').value.trim()||'не указано';
+  return `Здравствуйте! Хочу оформить заказ в GHOSTBOTTLE:\n\n${cartItemsText()}\n\nИтого: ${cartTotal().toLocaleString('ru-RU')} ₽\n\nИмя: ${name}\nТелефон: ${phone}`;
+}
+function isConfigured(){
+  const u=(MANAGER_USERNAME||'').trim();
+  return u&&u!=='сюда_впиши_свой_юзернейм';
+}
+function updateTgLink(){
+  const a=document.getElementById('tgOrderBtn');
+  if(!a)return;
+  a.href=`https://t.me/${MANAGER_USERNAME.trim()}?text=${encodeURIComponent(orderText())}`;
+  const hint=document.getElementById('tgHint');
+  if(!isConfigured()){
+    hint.innerHTML='<span class="warnmsg">Сначала впишите свой юзернейм Telegram в настройках кода (константа MANAGER_USERNAME).</span>';
+  }else{
+    hint.textContent='Кнопка откроет Telegram с готовым текстом заказа — вам останется нажать «Отправить».';
+  }
+}
+function tgGuard(){
+  if(!isConfigured()){
+    alert('Впишите свой юзернейм Telegram в коде (константа MANAGER_USERNAME), чтобы кнопка заработала.');
+    return false;
+  }
+  return true; // обычный переход по ссылке
+}
+
+save();renderCatalog();
+</script>
+</body>
+</html>
